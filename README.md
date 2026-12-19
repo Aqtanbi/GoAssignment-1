@@ -1,3 +1,6 @@
 # Assignment 1 
 
-Checkpoint start commit
+## SE-2539
+## Aktanbi Kusman
+
+Checkpoint start commit 
