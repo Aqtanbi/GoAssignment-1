@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"newAs/library"
+	"newAs/shapes"
 )
 
 func LibraryMenu() {
@@ -77,6 +78,14 @@ func Menu() {
 	for {
 		fmt.Println("1. Library Menu")
 
+		fmt.Println("2. Shapes")
+
+		fmt.Println("3. Company")
+
+		fmt.Println("4. Bank")
+		
+		fmt.Println("0. Exit application")
+
 		var choice int
 		fmt.Scan(&choice)
 		switch choice {
@@ -85,7 +94,10 @@ func Menu() {
 			return
 		case 1:
 			LibraryMenu()
+		case 2:
+			shapes.ShapeRun()
 		}
+
 	}
 }
 
