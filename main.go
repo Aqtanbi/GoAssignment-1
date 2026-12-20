@@ -2,6 +2,8 @@ package main
 
 import (
 	"fmt"
+	"newAs/bank"
+	"newAs/company"
 	"newAs/library"
 	"newAs/shapes"
 )
@@ -74,6 +76,79 @@ func LibraryMenu() {
 	}
 }
 
+func CompanyMenu() {
+	comp := company.NewCompany()
+	for {
+		fmt.Println("1. Add employee")
+		fmt.Println("2. List of employees")
+		fmt.Println("0. Back")
+
+		var choice int
+		fmt.Scan(&choice)
+		switch choice {
+		case 0:
+			return
+		case 1:
+			fmt.Println("1. Full-time employee")
+			fmt.Println("2. Part-time employee")
+			var choice int
+			fmt.Scan(&choice)
+			switch choice {
+			case 1:
+				var id uint64
+				var name string
+				var montlysalary int
+				fmt.Print("ID: ")
+				fmt.Scan(&id)
+				fmt.Print("Name: ")
+				fmt.Scan(&name)
+				fmt.Print("Monthly salary: ")
+				fmt.Scan(&montlysalary)
+				emp := company.FullTimeEmployee{
+					ID:            id,
+					Name:          name,
+					MonthlySalary: montlysalary,
+				}
+				err := comp.AddEmployee(id, emp)
+				if err != nil {
+					fmt.Println(err)
+				}
+				fmt.Println("Employee added!")
+			case 2:
+				var id uint64
+				var name string
+				var hourrate int
+				var hours int
+				fmt.Print("ID: ")
+				fmt.Scan(&id)
+				fmt.Print("Name: ")
+				fmt.Scan(&name)
+				fmt.Print("Hourly rate: ")
+				fmt.Scan(&hourrate)
+				fmt.Print("Hours worked: ")
+				fmt.Scan(&hours)
+				emp := company.PartTimeEmployee{
+					ID:          id,
+					Name:        name,
+					HourlyRate:  hourrate,
+					HoursWorked: hours,
+				}
+				err := comp.AddEmployee(id, emp)
+				if err != nil {
+					fmt.Println(err)
+				}
+			default:
+				fmt.Println("Invalid choice")
+			}
+		case 2:
+			fmt.Println("List Employees:")
+			comp.ListEmployees()
+		default:
+			fmt.Println("Invalid choice")
+		}
+	}
+}
+
 func Menu() {
 	for {
 		fmt.Println("1. Library Menu")
@@ -83,7 +158,7 @@ func Menu() {
 		fmt.Println("3. Company")
 
 		fmt.Println("4. Bank")
-		
+
 		fmt.Println("0. Exit application")
 
 		var choice int
@@ -96,12 +171,14 @@ func Menu() {
 			LibraryMenu()
 		case 2:
 			shapes.ShapeRun()
+		case 3:
+			CompanyMenu()
+		case 4:
+			bank.BankMenu()
 		}
 
 	}
 }
-
 func main() {
 	Menu()
-
 }
